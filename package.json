@@ -1,0 +1,35 @@
+{
+  "name": "transparent-sticky-notes",
+  "version": "1.0.0",
+  "description": "透明便签 · 历史记录版",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-builder --win portable",
+    "pack:mac": "electron-builder --mac",
+    "pack:win-light": "electron-packager . \"透明便签\" --platform=win32 --arch=x64 --out=dist-light --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.yourname.transparent-notes",
+    "productName": "透明便签",
+    "directories": {
+      "output": "dist-win"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.icns"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico",
+      "sign": false
+    },
+    "forceCodeSigning": false,
+    "publish": null
+  }
+}
